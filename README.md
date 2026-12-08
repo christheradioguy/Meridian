@@ -19,6 +19,8 @@ subscreen circle shows a **second time zone you choose** instead of always showi
 
 ![screenshot](store/screenshot-display.png)
 
+Pull requests welcome!  If you would like to have a feature, please submit a pull request and I would be happy to review or incorporate it!
+
 ## Settings
 
 **On the watch** (works for any install, no phone needed):
