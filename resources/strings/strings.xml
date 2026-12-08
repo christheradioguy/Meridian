@@ -1,0 +1,32 @@
+<strings>
+    <string id="AppName">Meridian</string>
+    <string id="TzCityTitle">Second time zone</string>
+    <string id="TzCustom">Custom UTC offset (below)</string>
+    <string id="TzOffsetTitle">Custom UTC offset in hours (e.g. -7, 5.5)</string>
+    <string id="TzLabelTitle">Second time zone label (blank = automatic)</string>
+    <string id="DarkTitle">Dark background</string>
+    <string id="TzUTC">UTC (UTC)</string>
+    <string id="TzHNL">Honolulu (HNL)</string>
+    <string id="TzANC">Anchorage (ANC)</string>
+    <string id="TzVAN">Vancouver (VAN)</string>
+    <string id="TzLAX">Los Angeles (LAX)</string>
+    <string id="TzPHX">Phoenix (PHX)</string>
+    <string id="TzDEN">Denver / Calgary (DEN)</string>
+    <string id="TzCHI">Chicago / Winnipeg (CHI)</string>
+    <string id="TzNYC">New York / Toronto (NYC)</string>
+    <string id="TzHFX">Halifax (HFX)</string>
+    <string id="TzNFL">St. John's (NFL)</string>
+    <string id="TzSAO">Sao Paulo (SAO)</string>
+    <string id="TzLON">London / Dublin (LON)</string>
+    <string id="TzPAR">Paris / Berlin / Rome (PAR)</string>
+    <string id="TzATH">Athens / Helsinki (ATH)</string>
+    <string id="TzMOW">Moscow / Istanbul (MOW)</string>
+    <string id="TzDXB">Dubai (DXB)</string>
+    <string id="TzDEL">Delhi / Mumbai (DEL)</string>
+    <string id="TzBKK">Bangkok / Jakarta (BKK)</string>
+    <string id="TzSIN">Singapore / Perth (SIN)</string>
+    <string id="TzHKG">Hong Kong / Beijing (HKG)</string>
+    <string id="TzTYO">Tokyo / Seoul (TYO)</string>
+    <string id="TzSYD">Sydney / Melbourne (SYD)</string>
+    <string id="TzAKL">Auckland (AKL)</string>
+</strings>

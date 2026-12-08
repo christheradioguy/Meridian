@@ -1,0 +1,40 @@
+<settings>
+    <setting propertyKey="@Properties.TzCity" title="@Strings.TzCityTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TzCustom</listEntry>
+            <listEntry value="1">@Strings.TzUTC</listEntry>
+            <listEntry value="2">@Strings.TzHNL</listEntry>
+            <listEntry value="3">@Strings.TzANC</listEntry>
+            <listEntry value="4">@Strings.TzVAN</listEntry>
+            <listEntry value="5">@Strings.TzLAX</listEntry>
+            <listEntry value="6">@Strings.TzPHX</listEntry>
+            <listEntry value="7">@Strings.TzDEN</listEntry>
+            <listEntry value="8">@Strings.TzCHI</listEntry>
+            <listEntry value="9">@Strings.TzNYC</listEntry>
+            <listEntry value="10">@Strings.TzHFX</listEntry>
+            <listEntry value="11">@Strings.TzNFL</listEntry>
+            <listEntry value="12">@Strings.TzSAO</listEntry>
+            <listEntry value="13">@Strings.TzLON</listEntry>
+            <listEntry value="14">@Strings.TzPAR</listEntry>
+            <listEntry value="15">@Strings.TzATH</listEntry>
+            <listEntry value="16">@Strings.TzMOW</listEntry>
+            <listEntry value="17">@Strings.TzDXB</listEntry>
+            <listEntry value="18">@Strings.TzDEL</listEntry>
+            <listEntry value="19">@Strings.TzBKK</listEntry>
+            <listEntry value="20">@Strings.TzSIN</listEntry>
+            <listEntry value="21">@Strings.TzHKG</listEntry>
+            <listEntry value="22">@Strings.TzTYO</listEntry>
+            <listEntry value="23">@Strings.TzSYD</listEntry>
+            <listEntry value="24">@Strings.TzAKL</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.TzOffset" title="@Strings.TzOffsetTitle">
+        <settingConfig type="numeric" min="-12" max="14"/>
+    </setting>
+    <setting propertyKey="@Properties.TzLabel" title="@Strings.TzLabelTitle">
+        <settingConfig type="alphaNumeric" maxLength="4"/>
+    </setting>
+    <setting propertyKey="@Properties.Dark" title="@Strings.DarkTitle">
+        <settingConfig type="boolean"/>
+    </setting>
+</settings>

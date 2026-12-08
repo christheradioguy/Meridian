@@ -1,0 +1,6 @@
+<properties>
+    <property id="TzCity" type="number">1</property>
+    <property id="TzOffset" type="float">0.0</property>
+    <property id="TzLabel" type="string"></property>
+    <property id="Dark" type="boolean">false</property>
+</properties>

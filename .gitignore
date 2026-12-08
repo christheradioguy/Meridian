@@ -1,0 +1,10 @@
+# Build output (contains absolute local paths in debug files)
+bin/
+
+# Signing keys must never be committed
+*.der
+*.pem
+
+# Editor / OS clutter
+.vscode/
+.DS_Store

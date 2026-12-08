@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="add3488eff734f768f99d34125bc16ee" type="watchface" name="@Strings.AppName" entry="DualTzApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+        <iq:products>
+            <iq:product id="instinct2s"/>
+        </iq:products>
+        <iq:permissions>
+            <!-- Positioning: last-known location for sunrise/sunset + tz lookup (GPS is never switched on). SensorHistory: elevation fallback. -->
+            <iq:uses-permission id="Positioning"/>
+            <iq:uses-permission id="SensorHistory"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
