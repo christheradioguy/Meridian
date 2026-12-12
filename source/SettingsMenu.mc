@@ -5,6 +5,7 @@ import Toybox.WatchUi;
 // On-watch settings: hold MENU > Watch Face > Meridian > Customize.
 //   Time zone      -> city list (first entry: Custom UTC offset -> offset list)
 //   Dark background (toggle)
+//   Battery in days (toggle)
 
 module TzSettings {
     // Custom offsets offered on the watch, in hours.
@@ -65,6 +66,9 @@ class SettingsMenu extends WatchUi.Menu2 {
         var dark = Application.Properties.getValue("Dark");
         addItem(new WatchUi.ToggleMenuItem("Dark background", null, :dark,
             (dark instanceof Boolean) ? dark : false, null));
+        var bd = Application.Properties.getValue("BattDays");
+        addItem(new WatchUi.ToggleMenuItem("Battery in days", {:enabled => "Days left", :disabled => "Percent"},
+            :battDays, (bd instanceof Boolean) ? bd : false, null));
     }
 }
 
@@ -77,8 +81,9 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         var id = item.getId();
         if (id == :tz) {
             WatchUi.pushView(new CityMenu(), new CityMenuDelegate(item), WatchUi.SLIDE_LEFT);
-        } else if (id == :dark) {
-            Application.Properties.setValue("Dark", (item as WatchUi.ToggleMenuItem).isEnabled());
+        } else if (id == :dark || id == :battDays) {
+            Application.Properties.setValue(id == :dark ? "Dark" : "BattDays",
+                (item as WatchUi.ToggleMenuItem).isEnabled());
             (Application.getApp() as DualTzApp).onSettingsChanged();
         }
     }

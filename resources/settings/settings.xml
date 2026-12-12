@@ -37,4 +37,7 @@
     <setting propertyKey="@Properties.Dark" title="@Strings.DarkTitle">
         <settingConfig type="boolean"/>
     </setting>
+    <setting propertyKey="@Properties.BattDays" title="@Strings.BattDaysTitle">
+        <settingConfig type="boolean"/>
+    </setting>
 </settings>

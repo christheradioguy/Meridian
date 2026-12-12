@@ -6,7 +6,7 @@ subscreen circle shows a **second time zone you choose** instead of always showi
 ```
  TUE 8          ( LON )      date + time            circle: second time zone
  4:50           ( 4:50)
- steps          battery %
+ steps          battery % or days left
  sunrise        sunset       calculated on the watch from the last GPS fix
  notifications  elevation
 ```
@@ -29,6 +29,7 @@ hold **MENU** → **Watch Face** → **Meridian** → **Customize**
 - **Time zone**: pick one of 24 cities, or **Custom offset** for a fixed UTC offset
   (UTC-12 … UTC+14 in half hours, plus +5:45, +8:45, +12:45; no daylight saving).
 - **Dark background**: on/off.
+- **Battery in days**: show the watch's days-remaining estimate (e.g. `12d`) instead of percent.
 
 **From the phone** (only when installed from the Connect IQ store): the same options in
 Garmin Connect, plus a custom label (up to 4 characters) for the circle.

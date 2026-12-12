@@ -5,6 +5,7 @@
     <string id="TzOffsetTitle">Custom UTC offset in hours (e.g. -7, 5.5)</string>
     <string id="TzLabelTitle">Second time zone label (blank = automatic)</string>
     <string id="DarkTitle">Dark background</string>
+    <string id="BattDaysTitle">Show battery as days remaining (instead of %)</string>
     <string id="TzUTC">UTC (UTC)</string>
     <string id="TzHNL">Honolulu (HNL)</string>
     <string id="TzANC">Anchorage (ANC)</string>

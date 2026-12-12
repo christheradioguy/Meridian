@@ -3,4 +3,5 @@
     <property id="TzOffset" type="float">0.0</property>
     <property id="TzLabel" type="string"></property>
     <property id="Dark" type="boolean">false</property>
+    <property id="BattDays" type="boolean">false</property>
 </properties>
