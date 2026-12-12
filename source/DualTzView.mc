@@ -37,6 +37,7 @@ class DualTzView extends WatchUi.WatchFace {
     hidden var _customOffsetHrs as Float = 0.0;
     hidden var _label as String = "";
     hidden var _dark as Boolean = false;
+    hidden var _battDays as Boolean = false;
     hidden var _bg as Number = Graphics.COLOR_WHITE;
 
     // Second-timezone offset cache (DST changes rarely; lookup isn't free)
@@ -46,6 +47,8 @@ class DualTzView extends WatchUi.WatchFace {
     // Sunrise/sunset cache: [rise, set] as unix seconds (or null), keyed by local day + location
     hidden var _sunKey as String = "";
     hidden var _sun as Array = [null, null];
+    // Last location written to Storage (memory copy, so we can skip redundant writes/reads)
+    hidden var _savedLoc as Array? = null;
 
     function initialize() {
         WatchFace.initialize();
@@ -62,6 +65,8 @@ class DualTzView extends WatchUi.WatchFace {
         _label = (lbl instanceof String) ? lbl.toUpper() : "";
         var dark = Application.Properties.getValue("Dark");
         _dark = (dark instanceof Boolean) ? dark : false;
+        var bd = Application.Properties.getValue("BattDays");
+        _battDays = (bd instanceof Boolean) ? bd : false;
         _tzComputedAt = -1;
     }
 
@@ -154,7 +159,7 @@ class DualTzView extends WatchUi.WatchFace {
 
         var info = ActivityMonitor.getInfo();
         var steps = (info.steps == null) ? "--" : info.steps.format("%d");
-        var batt = System.getSystemStats().battery.format("%d") + "%";
+        var batt = batteryText();
         var sun = sunTimes(now);
 
         var y = areaTop + pitch / 2;
@@ -245,6 +250,15 @@ class DualTzView extends WatchUi.WatchFace {
             hour = 12;
         }
         return hour.format("%d") + ":" + min.format("%02d") + suffix;
+    }
+
+    // Percent, or the watch's own days-remaining estimate (API 3.3+; falls back to percent).
+    hidden function batteryText() as String {
+        var stats = System.getSystemStats();
+        if (_battDays && (stats has :batteryInDays) && stats.batteryInDays != null) {
+            return stats.batteryInDays.toNumber().format("%d") + "d";
+        }
+        return stats.battery.format("%d") + "%";
     }
 
     // ----------------------------------------------------------- elevation
@@ -375,11 +389,20 @@ class DualTzView extends WatchUi.WatchFace {
             var deg = pos.toDegrees();
             // (0,0) is what some devices report when they have never had a fix.
             if (deg[0] != 0.0 || deg[1] != 0.0) {
-                Application.Storage.setValue("lastLoc", [deg[0].toFloat(), deg[1].toFloat()]);
+                // Only write to flash when the fix actually moves (~100 m), not every minute.
+                var lat = deg[0].toFloat();
+                var lon = deg[1].toFloat();
+                if (_savedLoc == null || (lat - _savedLoc[0]).abs() > 0.001 || (lon - _savedLoc[1]).abs() > 0.001) {
+                    _savedLoc = [lat, lon];
+                    Application.Storage.setValue("lastLoc", _savedLoc);
+                }
                 return deg;
             }
         }
-        return Application.Storage.getValue("lastLoc") as Array?;
+        if (_savedLoc == null) {
+            _savedLoc = Application.Storage.getValue("lastLoc") as Array?;
+        }
+        return _savedLoc;
     }
 
     hidden function sunTimes(now as Time.Moment) as Array {
